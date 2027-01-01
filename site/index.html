@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folder Studio: colour and bookmark your Windows folders</title>
+<meta name="description" content="Give your real Windows folders a colour, a bookmark and a symbol in File Explorer, and watch them move in the app. Every change can be undone.">
+<meta name="theme-color" content="#090a0c">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="demo/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="demo/fold.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="clip-front"><path d="M16 108Q16 92 32 92H224Q240 92 240 108V196Q240 212 224 212H32Q16 212 16 196Z"/></clipPath>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs></svg>
+
+<header class="top wrap">
+  <a class="brand" href="./"><img src="logo.svg" width="30" height="30" alt="">Folder Studio</a>
+  <nav aria-label="Main">
+    <a href="#features">Features</a>
+    <a href="#motion">Animations</a>
+    <a href="#undo">Undo</a>
+    <a href="#how">How it works</a>
+  </nav>
+  <div class="top-end"><a class="pill" href="demo/">Live demo</a><a class="pill" href="folder-studio.zip" download>Download</a></div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <canvas id="beam" aria-hidden="true"></canvas>
+  <div class="wrap hero-text">
+    <h1>Colour for every folder</h1>
+    <p>Folder Studio gives your real Windows folders a colour, a bookmark and a symbol, so you find the right one without reading names.</p>
+    <a class="glow" href="demo/"><span>Try it live <i aria-hidden="true">⟶</i></span></a>
+  </div>
+  <div class="wrap stage">
+    <div class="window">
+      <iframe src="demo/?theme=dark" title="Folder Studio live demo with sample folders"></iframe>
+      <a class="shot" href="demo/"><img src="app-dark.png" width="1280" height="860" alt="The Folder Studio window: a grid of coloured folders beside the style panel. Opens the live demo."></a>
+    </div>
+    <p class="list-title">That window is the real app with sample folders. Click one and set its:</p>
+    <ul class="dotlist"><li>Colour</li><li>Bookmark</li><li>Symbol</li><li>Animation</li><li>Note</li></ul>
+  </div>
+</section>
+
+<div class="daylight">
+<section id="features" class="wrap">
+  <h2>Found at a glance</h2>
+  <p class="lead">A wall of yellow folders makes you read every name. Colour and bookmarks let your eyes go straight to the one you want.</p>
+  <div class="bento">
+    <article class="card keys">
+      <div class="art" aria-hidden="true"><kbd>Ctrl</kbd><kbd>A</kbd><kbd>Shift</kbd><kbd class="hot">Ctrl</kbd><kbd class="hot">Z</kbd></div>
+      <p><b>Keyboard shortcuts.</b> Pick several folders with Ctrl or Shift, take a change back with Ctrl+Z.</p>
+    </article>
+    <article class="card wide">
+      <div class="art row" id="marks-art" aria-hidden="true"></div>
+      <p><b>Bookmarks.</b> Pin a ribbon, star, heart, flag or tick on the folders that matter this week.</p>
+    </article>
+    <article class="card wide">
+      <div class="art explorer" id="details-art" aria-hidden="true"></div>
+      <p><b>Every Explorer view.</b> Small icons are drawn separately, so the bookmark stays clear even in Details.</p>
+    </article>
+    <article class="card">
+      <div class="art grid6" id="wheel-art" aria-hidden="true"></div>
+      <button type="button" id="wheel" class="pill">Colour them all</button>
+      <p><b>One click.</b> Gives every folder its own colour.</p>
+    </article>
+  </div>
+</section>
+
+<section id="motion" class="wrap narrow">
+  <h2>Watch them move.<br>Six ways.</h2>
+  <p class="lead">Pick an animation and the folder plays it inside the app window.</p>
+  <div class="theatre">
+    <div id="actor"></div>
+    <div id="moves" role="group" aria-label="Animation"></div>
+  </div>
+  <div class="three">
+    <div><h3>In the app</h3><p>Folders open, bounce, sway, breathe, shine or run through a rainbow.</p></div>
+    <div><h3>In File Explorer</h3><p>The same colour, bookmark and symbol, as a still icon. Windows can't play animated folder icons.</p></div>
+    <div><h3>On your terms</h3><p>Play on hover, always or never. Less motion in Windows settings is respected.</p></div>
+  </div>
+</section>
+</div>
+
+<section id="undo" class="dark">
+  <div class="wrap narrow">
+    <h2>Undo everything.<br>Exactly.</h2>
+    <p class="lead">Before the first change, Folder Studio saves how the folder was. Restoring puts that back.</p>
+    <div class="ba" aria-label="A plain folder becomes a styled one, and goes back"><div id="before"></div><span class="beamline" aria-hidden="true"></span><div id="after"></div></div>
+    <ul class="six">
+      <li><h3>Files<br>untouched</h3><p>It never moves, renames or deletes anything you made.</p></li>
+      <li><h3>Dates<br>kept</h3><p>The folder's Date modified stays what it was.</p></li>
+      <li><h3>Clean<br>Git status</h3><p>The colour file stays out of your commits, on your PC only.</p></li>
+      <li><h3>Existing icons<br>saved</h3><p>A folder that already had its own icon gets the exact copy back.</p></li>
+      <li><h3>System folders<br>left alone</h3><p>Windows, program and network folders can't be picked.</p></li>
+      <li><h3>Restore<br>them all</h3><p>One file puts every folder back, even without opening the app.</p></li>
+    </ul>
+  </div>
+</section>
+
+<div class="daylight">
+<section id="how" class="wrap mid">
+  <h2>Three steps</h2>
+  <p class="lead">You need Windows and Python 3.9 or newer. There is nothing else to install.</p>
+  <div class="steps">
+    <article class="card s1"><p><b>Start it.</b> Extract the zip and double-click the start file.</p><div class="file"><span>Start Folder Studio.bat</span></div></article>
+    <article class="card s2"><p><b>Pick a style.</b> Choose the folder that holds your projects, then click one.</p><div class="swatches" id="swatches" aria-hidden="true"></div></article>
+    <article class="card s3"><p><b>Apply.</b> Nothing on your PC changes before you press the button.</p><div class="applybar" aria-hidden="true"><span>3 folders changed</span><b>Apply to folders</b></div></article>
+  </div>
+</section>
+
+<section class="wrap doc">
+  <aside><h3>Standard Windows</h3><p>The same file Windows writes when you change a folder's icon by hand.</p><h3>Stays on your PC</h3><p>The app runs locally and sends nothing anywhere.</p></aside>
+  <div>
+    <h2>One small file<br>does the work</h2>
+    <p class="big">Folder Studio adds a hidden file to each folder you style.</p>
+    <p class="big"><mark>Its name is desktop.ini</mark> and it tells File Explorer which icon to show. Remove the style and the file goes too.</p>
+    <pre tabindex="0"><code><span>[.ShellClassInfo]</span>
+IconResource=C:\Users\you\.folder-studio\icons\3f9c.ico,0
+InfoTip=Demo on Friday</code></pre>
+  </div>
+</section>
+</div>
+
+<section class="dark end">
+  <div class="wrap end-grid">
+    <div class="dial" aria-hidden="true"><span class="ray"></span><div id="dial-folder"></div></div>
+    <div><h2>Colour your first folder</h2>
+      <p>Try one folder, look at it in File Explorer, then do the rest.</p>
+      <div class="actions"><a class="glow" href="folder-studio.zip" download><span>Download</span></a><a class="pill" href="demo/">Live demo</a></div></div>
+  </div>
+  <footer class="wrap"><span>Folder Studio</span><a href="demo/">Live demo</a><a href="folder-studio.zip" download>Download for Windows</a><a href="demo/figtree-LICENSE.txt">Font licence</a></footer>
+</section>
+</main>
+<script src="demo/art.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

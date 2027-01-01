@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Folder Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%23b8323a' d='M16 68Q16 48 36 48H92Q101 48 107 54L119 66Q124 70 131 70H220Q240 70 240 90V196Q240 212 224 212H32Q16 212 16 196Z'/%3E%3Cpath fill='%23e5484d' d='M16 108Q16 92 32 92H224Q240 92 240 108V196Q240 212 224 212H32Q16 212 16 196Z'/%3E%3Cpath fill='%23ffc400' d='M170 82H210V172L190 154L170 172Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fold.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="clip-front"><path d="M16 108Q16 92 32 92H224Q240 92 240 108V196Q240 212 224 212H32Q16 212 16 196Z"/></clipPath>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs></svg>
+
+<div id="app">
+  <main>
+    <header>
+      <h1>Folder Studio</h1>
+      <nav id="crumbs" aria-label="Folder location"></nav>
+      <button id="choose" type="button">Choose location</button>
+    </header>
+    <p id="demo-note" hidden>This is a demo with sample folders. The real app does the same to folders on your PC.</p>
+
+    <div id="tools">
+      <input id="search" type="search" placeholder="Find a folder" aria-label="Find a folder" autocomplete="off">
+      <div class="seg" id="filter" role="group" aria-label="Show">
+        <button type="button" data-v="all" aria-pressed="true">All</button>
+        <button type="button" data-v="marked" aria-pressed="false">Bookmarked</button>
+        <button type="button" data-v="coloured" aria-pressed="false">Coloured</button>
+      </div>
+      <div class="seg" id="view" role="group" aria-label="Layout">
+        <button type="button" data-v="grid" aria-pressed="true">Grid</button>
+        <button type="button" data-v="list" aria-pressed="false">List</button>
+      </div>
+      <label class="pick">Animate
+        <select id="play"><option value="hover">on hover</option><option value="always">always</option><option value="off">never</option></select>
+      </label>
+      <button id="rainbow" type="button" title="Gives each selected folder its own colour, or every folder if one or none is selected">Colour them all</button>
+    </div>
+
+    <div id="folders" class="grid"></div>
+    <p id="empty" hidden></p>
+  </main>
+
+  <aside id="panel" aria-label="Folder style">
+    <div id="hero"></div>
+    <h2 id="who">Pick a folder</h2>
+    <p id="state"></p>
+
+    <fieldset><legend>Colour</legend><div id="colors" class="dots"></div></fieldset>
+    <fieldset><legend>Bookmark</legend><div id="marks" class="tiles"></div><div id="markcolors" class="dots small"></div></fieldset>
+    <fieldset><legend>Symbol</legend><div id="symbols" class="tiles"></div></fieldset>
+    <fieldset><legend>Animation</legend><div id="anims" class="words"></div><p class="hint">Plays in this window. File Explorer shows a still icon.</p></fieldset>
+    <fieldset><legend>Note</legend>
+      <input id="note" maxlength="120" autocomplete="off" placeholder="Shows when you point at the folder" aria-label="Note">
+    </fieldset>
+    <fieldset><legend>In File Explorer</legend><div id="sizes"></div></fieldset>
+    <div class="row">
+      <button id="open" type="button">Open folder</button>
+      <button id="restore" type="button">Restore original</button>
+    </div>
+    <button id="undo-all" type="button" class="link">Restore every folder…</button>
+  </aside>
+</div>
+
+<div id="bar" hidden>
+  <span id="count"></span>
+  <label id="gitbox" hidden><input type="checkbox" id="git" checked> Keep the colour file out of Git</label>
+  <button id="undo" type="button">Undo</button>
+  <button id="discard" type="button">Discard</button>
+  <button id="apply" type="button" class="main">Apply to folders</button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="chooser" aria-labelledby="ch-title">
+  <h2 id="ch-title">Choose a location</h2>
+  <p>Pick the folder that holds the folders you want to style.</p>
+  <form id="ch-form"><input id="ch-path" aria-label="Folder path" autocomplete="off" spellcheck="false"><button type="submit">Go</button></form>
+  <div id="ch-quick"></div>
+  <ul id="ch-list"></ul>
+  <div class="row"><button type="button" id="ch-cancel">Cancel</button><button type="button" id="ch-ok" class="main">Use this location</button></div>
+</dialog>
+<dialog id="confirm" aria-labelledby="cf-title">
+  <h2 id="cf-title"></h2><p id="cf-text"></p><ul id="cf-list"></ul>
+  <div class="row"><button type="button" id="cf-no">Cancel</button><button type="button" id="cf-yes" class="main"></button></div>
+</dialog>
+
+<script src="art.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
