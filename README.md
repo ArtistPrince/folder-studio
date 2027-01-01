@@ -2,6 +2,8 @@
 
 Colour your Windows folders, put a bookmark on them, and watch them move.
 
+**Website and live demo:** https://folder-studio-iota.vercel.app
+
 - **In File Explorer:** your real folders get the colour, bookmark and symbol you pick, in every view, Details included. An optional note shows when you point at the folder.
 - **In the Folder Studio window:** the same folders also move: open, bounce, sway, breathe, shine or run through a rainbow.
 
@@ -86,4 +88,4 @@ npm run build
 py -3 -m http.server 4173 -d dist
 ```
 
-The build also packs the app into `dist/folder-studio.zip` for the Download button. Vercel runs the same build, set in `vercel.json`.
+The build also packs the app into `dist/folder-studio.zip` for the Download button. Vercel runs the same build, set in `vercel.json`, and publishes every push to `main`.
